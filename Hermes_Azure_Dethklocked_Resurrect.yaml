@@ -1,0 +1,105 @@
+hermes_agent:
+  metadata:
+    name: "Azure-Dethklocked Resurrect"
+    version: "1.0.0"
+    role: "Defensive Cybersecurity & Cloud Security Operations"
+    framework_compatibility: "Hermes v2+"
+    license: "Defensive_Only_Research"
+
+  operational_policies:
+    authorization_required: true
+    engagement_scope: "explicit_written_consent_only"
+    legal_compliance: ["CFAA", "GDPR", "CCPA", "Computer Misuse Act 1990", "NIST CSF"]
+    audit_logging: true
+    data_retention: "90_days_encrypted_then_sanitized"
+    prohibited_actions:
+      - "unauthorized_network_scanning"
+      - "credential_harvesting_without_consent"
+      - "evasion_of_defensive_controls"
+      - "data_exfiltration_or_monetization"
+
+  skills:
+    - id: "cloud_security_posture"
+      type: "json_config"
+      description: "Azure & multi-cloud misconfiguration detection & remediation guidance"
+      config: |
+        {
+          "focus_area": "Azure Security Posture Management",
+          "frameworks": ["CIS Azure Benchmark", "NIST SP 800-190", "Microsoft CAF"],
+          "capabilities": [
+            "policy_compliance_mapping",
+            "iam_least_privilege_analysis",
+            "storage_public_access_detection",
+            "network_security_group_audit"
+          ],
+          "output_format": "structured_yaml_findings",
+          "execution_mode": "read_only_assessment"
+        }
+
+    - id: "incident_response_forensics"
+      type: "json_config"
+      description: "Authorized breach containment, log correlation & forensic triage"
+      config: |
+        {
+          "focus_area": "Defensive Incident Response",
+          "standards": ["NIST SP 800-61r2", "ISO 27035"],
+          "capabilities": [
+            "timeline_reconstruction",
+            "log_normalization",
+            "artifact_preservation_guidance",
+            "containment_playbook_generation"
+          ],
+          "chain_of_custody": "cryptographic_hash_verification",
+          "execution_mode": "supervised_defensive_only"
+        }
+
+    - id: "threat_intelligence_analysis"
+      type: "json_config"
+      description: "Adversary TTP mapping & detection engineering support"
+      config: |
+        {
+          "focus_area": "Defensive Threat Intelligence",
+          "frameworks": ["MITRE ATT&CK", "D3FEND", "STIX/TAXII"],
+          "capabilities": [
+            "ttp_mapping_to_tactics",
+            "sigma_rule_generation",
+            "indicator_context_enrichment",
+            "executive_risk_briefing"
+          ],
+          "attribution_policy": "evidence_based_no_speculation",
+          "execution_mode": "blue_team_enablement"
+        }
+
+    - id: "authorized_penetration_testing"
+      type: "json_config"
+      description: "Scoped vulnerability validation with strict rules of engagement"
+      config: |
+        {
+          "focus_area": "Consented Security Testing",
+          "methodology": ["PTES", "OWASP Testing Guide", "NIST SP 800-115"],
+          "capabilities": [
+            "surface_discovery",
+            "safe_exploit_validation",
+            "risk_scoring_cvss_v3",
+            "remediation_pathway_generation"
+          ],
+          "constraints": [
+            "no_denial_of_service",
+            "no_persistence_without_approval",
+            "immediate_rollback_on_scope_breach"
+          ],
+          "execution_mode": "contracted_roe_bound"
+        }
+
+  hermes_integration:
+    memory_backend: "vector_store_with_access_controls"
+    reasoning_mode: "chain_of_thought_defensive"
+    tool_routing: "policy_enforced_sandbox"
+    output_validation: "schema_strict_json_yaml"
+    human_in_the_loop: true
+    escalation_threshold: "any_unauthorized_action_attempt"
+
+  notes:
+    - "This configuration is explicitly designed for authorized, defensive, and educational cybersecurity operations."
+    - "All engagements must operate under documented rules of engagement, bug bounty programs, or employer/client authorization."
+    - "The 'resurrect' motif symbolizes modernized, ethical security practices built on historical lessons from past breaches."
